@@ -22,43 +22,30 @@
 
 <section class="confirmation-section">
     <div class="confirmation-container">
-        <!-- This heading dynamically changes based on the data received -->
-        <h2>
-            {% if order.items_json %}
-                Order Placed Successfully! 🎉
-            {% else %}
-                Reservation Confirmed! 🥂
-            {% endif %}
-        </h2>
+
+        <h2>Order Placed Successfully! 🎉</h2>
+
         <p>
-            Thank you for placing your request, {{ order.full_name }}. Your details have been confirmed and saved to our system.
+            Thank you for your order, {{ order.full_name }}.
+            Your order has been received and saved to our system.
         </p>
 
         <div class="status-box">
-            <!-- Display Order Details -->
-            {% if order.items_json %}
-                <h3>Order Summary</h3>
-                <p><strong>Confirmation ID:</strong> #KK{{ order.id }}</p>
-                <p><strong>Delivery Address:</strong> {{ order.address }}</p>
-                <p><strong>Phone:</strong> {{ order.phone }}</p>
-                <p><strong>Items Ordered:</strong></p>
-                <ul>
-                    <!-- This loops through the saved, comma-separated list of items -->
-                    {% for item in order.items_json.split(', ') %}
-                        <li>{{ item }}</li>
-                    {% endfor %}
-                </ul>
-                {% if order.notes %}
-                    <p><strong>Special Notes:</strong> {{ order.notes }}</p>
-                {% endif %}
-            <!-- Display Reservation Details -->
-            {% else %}
-                <h3>Reservation Details</h3>
-                <p><strong>Confirmation ID:</strong> #RES{{ order.id }}</p>
-                <p><strong>Date:</strong> {{ order.date }}</p>
-                <p><strong>Time:</strong> {{ order.time }}</p>
-                <p><strong>Guests:</strong> {{ order.guests }}</p>
-                <p>We look forward to seeing you!</p>
+            <h3>Order Summary</h3>
+
+            <p><strong>Confirmation ID:</strong> #KK{{ order.id }}</p>
+            <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+            <p><strong>Items Ordered:</strong></p>
+            <ul>
+                {% for item in order.items_json.split(', ') %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+            {% if order.notes %}
+                <p><strong>Special Notes:</strong> {{ order.notes }}</p>
             {% endif %}
         </div>
 
@@ -66,8 +53,10 @@
             <a href="{{ url_for('index') }}" class="btn primary">Back to Home</a>
             <a href="{{ url_for('index') }}#menu" class="btn secondary">View Menu</a>
         </div>
+
     </div>
 </section>
+
 
 <footer>
     <div class="footer-container">

@@ -6,18 +6,19 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
 <body>
 
+<!-- ===== NAVBAR ===== -->
     <header class="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="brand">Koffeekraft</a>
+            <!-- This link works ONLY when running the Flask server -->
+            <a href="{{ url_for('index') }}" class="brand">Koffeekraft</a>
+
             <nav class="nav-links">
-                <a href="index.html#menu">Menu</a>
-                <a href="index.html#gallery">Gallery</a>
-                <a href="index.html#locate">Locate Us</a>
+                <!-- Use # if these sections are on the SAME page, 
+                     otherwise use url_for('index') + #section -->
+                <a href="{{ url_for('index') }}#menu">Menu</a>
+                <a href="{{ url_for('index') }}#gallery">Gallery</a>
+                <a href="{{ url_for('index') }}#locate">Locate Us</a>
             </nav>
-            <div class="nav-icons">
-                <a href="account.html" class="icon">👤 Account</a>
-                <a href="login.html" class="icon">Login</a>
-            </div>
         </div>
     </header>
 
@@ -34,7 +35,7 @@
             <li>Flat White - ₹89</li>
             <li>Irish Coffee - ₹99</li>
         </ul>
-        <a href="index.html#menu" class="btn secondary">Back to Menu</a>
+        <a href="{{ url_for('index') }}#menu" class="btn secondary">Back to Menu</a>
     </section>
 
     <footer>
@@ -50,7 +51,14 @@
             </div>
             <div class="footer-social">
                 <h4>Follow Us</h4>
-                <a href="#">Instagram</a> 
+                <a 
+  href="https://www.instagram.com/koffeekraft.pune/" 
+  target="_blank" 
+  rel="noopener noreferrer"
+>
+  Instagram
+</a>
+ 
             </div>
         </div>
         <p class="footer-bottom">© 2025 Koffeekraft. All Rights Reserved.</p>

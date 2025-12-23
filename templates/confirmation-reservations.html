@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Confirmed! - Koffeekraft</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="{{ url_for('index') }}" class="brand">Koffeekraft</a>
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}#menu">Menu</a>
+            <a href="{{ url_for('index') }}#gallery">Gallery</a>
+            <a href="{{ url_for('index') }}#locate">Locate Us</a>
+        </nav>
+    </div>
+</header>
+
+<section class="confirmation-section">
+    <div class="confirmation-container">
+
+        <h2>Reservation Confirmed! 🍽️</h2>
+
+        <p>
+            Thank you, {{ reservation.full_name }}.  
+            Your table has been successfully reserved.
+        </p>
+
+        <div class="status-box">
+            <h3>Reservation Details</h3>
+
+            <p><strong>Confirmation ID:</strong> #RES{{ reservation.id }}</p>
+            <p><strong>Date:</strong> {{ reservation.date }}</p>
+            <p><strong>Time:</strong> {{ reservation.time }}</p>
+            <p><strong>Number of Guests:</strong> {{ reservation.guests }}</p>
+
+            {% if reservation.phone %}
+                <p><strong>Contact Number:</strong> {{ reservation.phone }}</p>
+            {% endif %}
+        </div>
+
+        <div class="action-links">
+            <a href="{{ url_for('index') }}" class="btn primary">Back to Home</a>
+            <a href="{{ url_for('index') }}#menu" class="btn secondary">View Menu</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>Koffeekraft</h3>
+            <p>Your daily dose of coffee and happiness ☕</p>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>Email: info@koffeekraft.com</p>
+            <p>Phone: +91 91754 95282</p>
+        </div>
+    </div>
+
+    <p class="footer-bottom">© 2025 Koffeekraft. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
